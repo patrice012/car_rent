@@ -1,0 +1,20 @@
+# Fichiers que macOS sème un peu partout
+.DS_Store
+._*
+
+# Dépendances, si un jour le projet passe par npm
+node_modules/
+dist/
+build/
+
+# Secrets : rien de ce qui ressemble à une variable d'environnement
+# ne doit partir sur GitHub, même dans un dépôt privé.
+.env
+.env.*
+*.key
+*.pem
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
