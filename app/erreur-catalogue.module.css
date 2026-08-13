@@ -1,0 +1,10 @@
+/* Nouveau composant (aucune contrepartie dans la source : l'original ne
+   connaissait pas de panne totale, `SUPABASE_URL` vide y faisait toujours
+   retomber sur `CATALOGUE`). Repris visuellement de `.vide`
+   (SOURCE:2426-2429), la mise en page la plus proche dans la source pour un
+   état de page centré, icône + titre + texte. */
+.panne{padding:38px 26px;text-align:center;color:var(--encre-faible);display:flex;flex-direction:column;
+  align-items:center;gap:8px;}
+.panne h2{margin:6px 0 0;font-family:var(--display);font-size:18px;font-weight:700;color:var(--encre);}
+.panne p{margin:0 0 8px;font-size:13.5px;max-width:420px;}
+.panne a{color:var(--encre);text-decoration:underline;}

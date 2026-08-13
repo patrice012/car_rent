@@ -1,0 +1,8 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` (SOURCE:2097-2103). */
+.puces{display:flex;gap:7px;flex-wrap:wrap;}
+.puce{display:flex;align-items:center;gap:5px;padding:9px 15px;border-radius:14px;font-size:13px;font-weight:500;
+  color:var(--encre-douce);border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:all .22s;}
+.puce:hover{color:var(--encre);border-color:rgba(255,255,255,.26);}
+.puce--active{color:#0A0D18;background:linear-gradient(140deg,#fff,#D9DEFF);border-color:transparent;font-weight:600;
+  box-shadow:0 6px 20px rgba(255,255,255,.18);}

@@ -1,0 +1,35 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx`
+   (SOURCE:2183-2186 puis SOURCE:2189-2218, ordre de la source conservé).
+   Les variantes de `.bouton` non consommées par cette carte (`--plein`,
+   `--fin`, `--large`) restent dans la source pour les tâches qui en ont
+   besoin. */
+
+.carte__photos{position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px;border-radius:9px;font-family:var(--data);font-size:11px;color:var(--encre-douce);
+  background:rgba(8,10,18,.55);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+
+.carte{padding:0;animation:monte .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s;}
+.carte:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.3);}
+.carte__scene{padding:20px 20px 6px;background:radial-gradient(80% 90% at 50% 30%,rgba(255,255,255,.07),transparent 70%);}
+.carte__corps{padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+.carte__ligne{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;width:100%;}
+.carte__marque{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre-faible);font-weight:600;}
+.carte__modele{margin:1px 0 0;font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.03em;}
+.etoile{display:inline-flex;align-items:center;gap:4px;font-family:var(--data);font-size:11px;color:var(--ambre);white-space:nowrap;}
+.specs{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;}
+.specs li{display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;font-size:11.5px;
+  color:var(--encre-douce);background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);}
+.carte__pied{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  padding-top:12px;border-top:1px solid rgba(255,255,255,.1);}
+.prix{margin:0;display:flex;flex-direction:column;line-height:1.15;}
+.prix strong{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.03em;}
+.prix span{font-size:10px;letter-spacing:.05em;color:var(--encre-faible);}
+
+/* ---- Boutons ---- */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:14px;
+  font-size:13.5px;font-weight:600;color:var(--encre);background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:all .24s cubic-bezier(.2,.8,.2,1);white-space:nowrap;}
+.bouton:hover:not(:disabled){background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.36);transform:translateY(-1px);}
+.bouton:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;}
