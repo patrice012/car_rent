@@ -1,0 +1,6 @@
+/* ---- Visuel ---- */
+.visuel{overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);}
+.visuel__img{width:100%;height:100%;object-fit:cover;display:block;}
+/* Photo entière : rien n'est coupé, quelles que soient les proportions. */
+.visuel--entier{background:rgba(6,8,16,.55);}
+.visuel--entier .visuel__img{object-fit:contain;}
