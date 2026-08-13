@@ -1,0 +1,22 @@
+/* ---- Plaque ---- */
+.plaque{display:inline-flex;align-items:stretch;border-radius:5px;overflow:hidden;
+  box-shadow:0 3px 10px rgba(0,0,0,.4),inset 0 0 0 1px rgba(0,0,0,.2);vertical-align:middle;}
+.plaque__bande{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:linear-gradient(180deg,#123C82,#0B2758);padding:0 4px;}
+.plaque__drapeau{display:block;border-radius:1px;}
+.plaque__pays{font-family:var(--data);font-weight:700;line-height:1;color:#fff;}
+.plaque__num{font-family:var(--data);font-weight:700;letter-spacing:.1em;
+  background:linear-gradient(180deg,#FFFFFF,#E4E7EF);color:#132049;display:flex;align-items:center;}
+.plaque--s .plaque__num{font-size:11px;padding:4px 8px;}
+.plaque--s .plaque__bande{width:17px;}
+.plaque--s .plaque__drapeau{width:11px;}
+.plaque--s .plaque__pays{font-size:7px;}
+.plaque--m .plaque__num{font-size:14px;padding:6px 12px;}
+.plaque--m .plaque__bande{width:22px;}
+.plaque--m .plaque__drapeau{width:14px;}
+.plaque--m .plaque__pays{font-size:8.5px;}
+.plaque--l .plaque__num{font-size:clamp(24px,7vw,34px);padding:12px 20px;letter-spacing:.12em;}
+.plaque--l .plaque__bande{width:38px;}
+.plaque--l .plaque__drapeau{width:26px;}
+.plaque--l .plaque__pays{font-size:12px;}
+.plaque--sombre .plaque__num{background:linear-gradient(180deg,#1B2030,#121724);color:#C6CEEA;}
