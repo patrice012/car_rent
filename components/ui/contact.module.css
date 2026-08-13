@@ -1,0 +1,74 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` : `.vue`/
+   `.vue--etroite` SOURCE:2067-2068, `.titre`/`.titre--petit` SOURCE:2071-2073,
+   `.soustitre` SOURCE:2236, `.bouton`/`.bouton--whatsapp`/`.bouton--appel`
+   SOURCE:2213-2254, `.joindre`/`.joindre--large` SOURCE:2239-2247,
+   `.bloc`/`.bloc__sous`/`.bloc--joindre`/`.bloc--conseil` SOURCE:2255-2256,
+   2279-2281, 2321, 2325, `.joindre__*` SOURCE:2257-2260, `.numeros`/
+   `.numero__*` SOURCE:2262-2272, `.agences`/`.agences__*` SOURCE:2274-2277.
+   Partagé par `Joindre`, `BlocJoindre`, `NumeroCopiable` et `Contact` (même
+   précédent que `PanneCatalogue.tsx` important un module d'un autre
+   composant). */
+
+.vue{animation:monte .5s cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column;gap:16px;}
+.vue--etroite{max-width:640px;margin:0 auto;}
+@keyframes monte{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.titre{font-family:var(--display);font-weight:800;font-size:clamp(29px,5vw,45px);
+  letter-spacing:-.04em;margin:0 0 10px;}
+.titre--petit{font-size:clamp(23px,4vw,31px);margin-bottom:6px;}
+
+.soustitre{margin:0 0 18px;max-width:54ch;font-size:14px;color:var(--encre-douce);line-height:1.6;}
+
+/* ---- Boutons ---- */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:14px;
+  font-size:13.5px;font-weight:600;color:var(--encre);background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:all .24s cubic-bezier(.2,.8,.2,1);white-space:nowrap;text-decoration:none;}
+.bouton:hover:not(:disabled){background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.36);transform:translateY(-1px);}
+.bouton:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;}
+
+.joindre{display:flex;gap:10px;flex-wrap:wrap;}
+.joindre .bouton{flex:1 1 148px;min-width:0;}
+.joindre--large .bouton{padding:14px;font-size:14.5px;border-radius:16px;}
+@media(max-width:560px){
+  .joindre{flex-direction:column;}
+  .joindre .bouton{flex:none;width:100%;}
+}
+
+/* Le vert de WhatsApp : c'est lui qu'on reconnaît avant de lire le mot. */
+.bouton--whatsapp{color:#04240F;background:linear-gradient(140deg,#3DDC84,#1BA75A);
+  border-color:transparent;box-shadow:0 10px 26px rgba(37,211,102,.26);}
+.bouton--whatsapp:hover:not(:disabled){background:linear-gradient(140deg,#5CE79B,#22BE68);
+  border-color:transparent;box-shadow:0 14px 32px rgba(37,211,102,.4);}
+.bouton--appel:hover:not(:disabled){border-color:rgba(255,255,255,.4);}
+
+.bloc{padding:22px;}
+.bloc__sous{margin:0 0 14px;font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:-.02em;}
+
+.bloc--joindre{display:flex;flex-direction:column;gap:14px;margin-top:18px;}
+.bloc--joindre .bloc__sous{margin:0 0 6px;}
+.joindre__mot{min-width:0;}
+.joindre__texte{margin:0;font-size:13px;color:var(--encre-douce);line-height:1.55;}
+.joindre__heures{display:flex;align-items:center;gap:6px;margin:0;font-size:11.5px;color:var(--encre-faible);}
+.joindre__heures--seul{margin-top:14px;}
+
+.numeros{display:grid;gap:10px;margin-top:18px;}
+.numero{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:16px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);}
+.numero__ico{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;flex:none;
+  color:var(--encre-douce);background:rgba(255,255,255,.07);}
+.numero__texte{display:flex;flex-direction:column;flex:1;min-width:0;}
+.numero__label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--encre-faible);}
+.numero__valeur{font-family:var(--data);font-size:14.5px;font-weight:700;}
+.numero__copier{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;flex:none;
+  color:var(--encre-douce);background:rgba(255,255,255,.07);transition:all .2s;border:none;cursor:pointer;}
+.numero__copier:hover{color:var(--encre);background:rgba(255,255,255,.17);}
+
+.agences{list-style:none;margin:0;padding:0;display:grid;gap:9px;}
+.agences__ligne{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--encre-douce);}
+.agences__ligne svg{flex:none;color:var(--indigo);}
+.agences__note{margin:16px 0 0;font-size:12px;color:var(--encre-faible);line-height:1.55;}
+
+.bloc--conseil{display:flex;align-items:flex-start;gap:11px;padding:16px 18px;color:var(--ambre);}
+.bloc--conseil svg{flex:none;margin-top:2px;}
+.bloc--conseil p{margin:0;font-size:12.5px;line-height:1.55;color:var(--encre-douce);}
