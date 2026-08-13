@@ -1,0 +1,59 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` :
+   `.retour` SOURCE:2226-2228, `.fiche`/`.fiche__colonne`/`.fiche__scene`/
+   `.badge`/`.accroche`/`.attributs`/`.attribut` SOURCE:2307-2319 (moins
+   `.bloc--total` et `.bloc__sous`, réclamés par la tâche 12), `.etoile`
+   SOURCE:2197, `.prix` SOURCE:2208-2210, `.bouton`/`.bouton--plein`/
+   `.bouton--large` SOURCE:2213-2223 (moins `.bouton--fin` et `.paireBoutons`,
+   non consommés ici). `.vue` vit déjà dans `styles/globals.css` (tâche 6) ;
+   redéfini ici sous forme de module pour que la section porte sa propre
+   animation d'entrée sans dépendre d'une classe globale non typée. */
+
+.vue{animation:monte .5s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes monte{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.retour{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--encre-douce);
+  margin-bottom:18px;padding:6px 12px 6px 6px;border-radius:12px;transition:all .2s;}
+.retour:hover{color:var(--encre);background:rgba(255,255,255,.07);}
+
+.fiche{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:880px){.fiche{grid-template-columns:1.05fr 1fr;align-items:start;}
+  .fiche__scene{position:sticky;top:20px;}}
+.fiche__colonne{display:flex;flex-direction:column;gap:16px;}
+.fiche__scene{padding:22px 24px 24px;}
+.badge{display:inline-block;margin-bottom:14px;padding:5px 11px;border-radius:9px;font-size:10.5px;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--encre);background:rgba(255,255,255,.11);
+  border:1px solid rgba(255,255,255,.16);}
+.accroche{margin:14px 0 18px;font-size:15px;color:var(--encre-douce);line-height:1.5;}
+.attributs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;}
+.attribut{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:13px;font-size:12.5px;
+  color:var(--encre-douce);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);}
+.attribut span{color:var(--encre);}
+
+.bloc{padding:22px;}
+.bloc__marque{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre-faible);font-weight:600;}
+.bloc__titre{margin:2px 0 14px;font-family:var(--display);font-size:26px;font-weight:800;letter-spacing:-.04em;}
+.bloc__meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+
+.etoile{display:inline-flex;align-items:center;gap:4px;font-family:var(--data);font-size:11px;color:var(--ambre);white-space:nowrap;}
+
+.prix{margin:0;display:flex;flex-direction:column;line-height:1.15;}
+.prix strong{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.03em;}
+.prix span{font-size:10px;letter-spacing:.05em;color:var(--encre-faible);}
+
+/* Nouvelle règle (absente de la source) : dans le bloc d'origine, `.prix`
+   n'était jamais suivi directement d'un bouton — `.periode` s'intercalait.
+   Ici le CTA de réservation remplace le formulaire de dates (voir le brief
+   de la tâche 11), donc un espacement est nécessaire entre le prix et le
+   bouton pour éviter qu'ils ne se touchent. */
+.reserver{margin-top:16px;}
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:14px;
+  font-size:13.5px;font-weight:600;color:var(--encre);background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:all .24s cubic-bezier(.2,.8,.2,1);white-space:nowrap;}
+.bouton:hover:not(:disabled){background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.36);transform:translateY(-1px);}
+.bouton:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;}
+.bouton--plein{color:#080B16;background:linear-gradient(140deg,#FFFFFF,#C9D1FF);border-color:transparent;
+  box-shadow:0 10px 28px rgba(140,155,255,.32);}
+.bouton--plein:hover:not(:disabled){background:linear-gradient(140deg,#fff,#E2E7FF);box-shadow:0 14px 34px rgba(140,155,255,.45);}
+.bouton--large{width:100%;padding:14px;font-size:15px;}
