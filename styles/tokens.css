@@ -1,0 +1,20 @@
+/* Jetons de style — extraits verbatim de `velum-togo-location-vehicules_1.jsx`
+   (SOURCE:2009-2023). Seules les trois déclarations de police changent : elles
+   consomment désormais les variables fournies par `next/font` au lieu des
+   familles Google Fonts injectées à l'exécution. */
+
+.app{
+  --nuit:#080A12; --indigo:#6C7BFF; --vert:#2FBF71; --ambre:#FFA94D; --laterite:#B4472A; --rouge:#FF7A88;
+  --encre:#F2F5FF; --encre-douce:rgba(242,245,255,.62); --encre-faible:rgba(242,245,255,.38);
+  --display: var(--police-display), system-ui, sans-serif;
+  --corps: var(--police-corps), system-ui, -apple-system, sans-serif;
+  --data: var(--police-data), ui-monospace, monospace;
+  position:relative; min-height:100vh; width:100%;
+  background:var(--nuit); color:var(--encre);
+  font-family:var(--corps); font-size:15px; line-height:1.55;
+  overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+.app *{box-sizing:border-box;}
+.app button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
+.app button:disabled{opacity:.45;cursor:not-allowed;}
+.app input,.app select,.app textarea{font:inherit;color:inherit;}
