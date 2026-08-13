@@ -11,6 +11,8 @@ build/
 # ne doit partir sur GitHub, même dans un dépôt privé.
 .env
 .env.*
+# … sauf le gabarit sans valeurs, qui doit être versionné.
+!.env.local.example
 *.key
 *.pem
 
@@ -18,3 +20,14 @@ build/
 .vscode/
 .idea/
 *.swp
+
+# Next.js
+.next/
+next-env.d.ts
+out/
+tsconfig.tsbuildinfo
+
+# Tests
+coverage/
+playwright-report/
+test-results/
