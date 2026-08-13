@@ -1,0 +1,79 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` : `.bouton`/
+   `.bouton--plein`/`.bouton--fin` SOURCE:2213-2222, `.fchamp`/`.fchamp--large`/
+   `.fchamp__label` SOURCE:2459-2461, `.fsaisie` SOURCE:2464-2469, `.factions`
+   SOURCE:2482-2483, `.vue--verrou`/`.verrou*`/`@keyframes secousse`
+   SOURCE:2486-2505, `.fsaisie--orne`/`.fsaisie__oeil` SOURCE:2509-2516,
+   `.tourne`/`@keyframes tourner` SOURCE:2531-2532. `.vue`/`.vue--etroite`
+   vivent déjà dans `styles/globals.css` (tâche 6) ; `.vue--verrou` complète
+   ici la variante propre à cet écran, même précédent que les modules
+   synthétiques des tâches 11-14 qui dupliquent `.bouton*`/`.tourne` par
+   composant faute de module partagé. */
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:14px;
+  font-size:13.5px;font-weight:600;color:var(--encre);background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:all .24s cubic-bezier(.2,.8,.2,1);white-space:nowrap;}
+.bouton:hover:not(:disabled){background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.36);transform:translateY(-1px);}
+.bouton:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;}
+.bouton--plein{color:#080B16;background:linear-gradient(140deg,#FFFFFF,#C9D1FF);border-color:transparent;
+  box-shadow:0 10px 28px rgba(140,155,255,.32);}
+.bouton--plein:hover:not(:disabled){background:linear-gradient(140deg,#fff,#E2E7FF);box-shadow:0 14px 34px rgba(140,155,255,.45);}
+.bouton--fin{background:transparent;}
+
+.fchamp{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.fchamp--large{grid-column:1 / -1;}
+.fchamp__label{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--encre-faible);font-weight:600;}
+
+.fsaisie{width:100%;padding:10px 13px;border-radius:13px;font-size:13.5px;color:var(--encre);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);outline:none;
+  color-scheme:dark;transition:border-color .2s,background .2s;}
+.fsaisie:focus{border-color:rgba(108,123,255,.7);background:rgba(255,255,255,.09);}
+.fsaisie::placeholder{color:var(--encre-faible);}
+
+.factions{display:flex;gap:8px;justify-content:flex-end;margin-top:22px;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.1);}
+
+/* ---- Verrou ---- */
+.vue--verrou{display:grid;place-items:center;min-height:58vh;padding:10px 0;}
+.verrou{width:100%;max-width:328px;padding:30px 26px;text-align:center;}
+.verrou--erreur{animation:secousse .5s cubic-bezier(.36,.07,.19,.97) both;}
+@keyframes secousse{
+  10%,90%{transform:translateX(-2px);} 20%,80%{transform:translateX(4px);}
+  30%,50%,70%{transform:translateX(-7px);} 40%,60%{transform:translateX(7px);}
+}
+.verrou__ecusson{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 15px;
+  border-radius:18px;color:var(--encre);background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.18);}
+.verrou__titre{margin:0 0 6px;font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.035em;}
+.verrou__texte{margin:0;font-size:13px;color:var(--encre-douce);line-height:1.5;}
+.verrou__message{min-height:17px;margin:4px 0 14px;font-size:12px;color:var(--rouge);text-align:left;}
+.verrou .fchamp{margin-top:16px;text-align:left;}
+.verrou .factions{margin-top:4px;}
+.verrou__pied{display:flex;align-items:flex-start;gap:7px;margin:20px 0 0;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.1);font-size:11px;line-height:1.5;
+  color:var(--encre-faible);text-align:left;}
+.verrou__pied svg{flex:none;margin-top:2px;}
+
+/* Champ avec icône à gauche et bouton œil à droite */
+.fsaisie--orne{display:flex;align-items:center;gap:9px;padding:0 13px;color:var(--encre-faible);}
+.fsaisie--orne input{flex:1;min-width:0;padding:11px 0;background:none;border:0;outline:none;
+  font-family:inherit;font-size:13.5px;color:var(--encre);}
+.fsaisie--orne input::placeholder{color:var(--encre-faible);}
+.fsaisie--orne:focus-within{border-color:rgba(108,123,255,.7);background:rgba(255,255,255,.09);}
+.fsaisie__oeil{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
+  color:var(--encre-faible);transition:all .16s;}
+.fsaisie__oeil:hover{color:var(--encre);background:rgba(255,255,255,.1);}
+
+/* Attente */
+.tourne{animation:tourner 1s linear infinite;}
+@keyframes tourner{to{transform:rotate(360deg);}}
+
+/* Avertissement "connecté mais pas admin" — SOURCE:2321 (`.bloc`),
+   SOURCE:2434-2437 (`.avertissement`), SOURCE:2518-2519 (`.avertissement--securite`). */
+.bloc{padding:22px;}
+.avertissement{display:flex;align-items:flex-start;gap:11px;padding:16px 18px;margin-bottom:16px;
+  color:var(--ambre);border-color:rgba(255,169,77,.28);background:linear-gradient(140deg,rgba(255,169,77,.14),rgba(255,255,255,.04));}
+.avertissement p{margin:0;font-size:12.5px;line-height:1.55;color:var(--encre-douce);}
+.avertissement strong{color:var(--encre);font-weight:600;}
+.avertissement--securite{color:var(--rouge);border-color:rgba(255,122,136,.3);
+  background:linear-gradient(140deg,rgba(255,122,136,.15),rgba(255,255,255,.04));}
