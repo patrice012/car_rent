@@ -1,0 +1,27 @@
+/* ---- Photo plein écran ----
+   Posée sur le body, hors de « .app » : ces règles ne peuvent hériter ni
+   des variables de couleur ni des remises à zéro de boutons. Tout y est
+   donc écrit en toutes lettres. */
+.visionneuse{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;
+  justify-content:center;padding:24px;box-sizing:border-box;
+  background:rgba(4,5,10,.93);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  animation:apparait .2s ease both;}
+.visionneuse *{box-sizing:border-box;}
+/* Les dimensions sont calculées sur la fenêtre, sans dépendre de la taille
+   du parent : une photo verticale garde ses proportions au lieu d'être étirée. */
+.visionneuse__img{width:auto;height:auto;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);
+  object-fit:contain;border-radius:12px;display:block;}
+.visionneuse__fermer,.visionneuse__fleche{position:absolute;display:grid;place-items:center;
+  padding:0;font:inherit;cursor:pointer;border-radius:12px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  color:rgba(242,245,255,.62);transition:all .25s;}
+.visionneuse__fermer{top:18px;right:18px;width:38px;height:38px;}
+.visionneuse__fleche{top:50%;transform:translateY(-50%);width:44px;height:44px;}
+.visionneuse__fleche--g{left:18px;}
+.visionneuse__fleche--d{right:18px;}
+.visionneuse__fermer:hover,.visionneuse__fleche:hover{background:rgba(255,255,255,.16);color:#F2F5FF;}
+.visionneuse__compte{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+  padding:4px 11px;border-radius:9px;font-size:12px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  color:rgba(242,245,255,.62);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
