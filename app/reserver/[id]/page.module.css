@@ -1,0 +1,75 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` :
+   `.vue`/`.vue--etroite` SOURCE:2038-2039 (redéfinis ici en module, comme
+   la tâche 11, pour que la route porte sa propre animation sans dépendre
+   d'une classe globale non typée), `.retour` SOURCE:2226-2228, `.bloc`
+   SOURCE:2321, `.bloc__marque`/`.bloc__titre`/`.bloc__meta` SOURCE:2323-2327,
+   `.champ`/`.champ__label`/`.champ__saisie` SOURCE:2081-2089, `.periode`/
+   `.periode__fleche`/`.periode__note` SOURCE:2328-2334, `.etoile`
+   SOURCE:2197, `.carte__marque`/`.carte__modele` SOURCE:2196/2197,
+   `.recap__tete`/`.recap__vignette` SOURCE:2355-2356, `.lignes`/`.ligne`
+   SOURCE:2357-2360, `.separateur` SOURCE:2363, `.caution` SOURCE:2364,
+   `.mention` SOURCE:2389-2390, `.erreur` SOURCE:2391, `.bouton`/
+   `.bouton--plein`/`.bouton--large` SOURCE:2213-2223. */
+
+.vue{animation:monte .5s cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column;gap:16px;}
+.vue--etroite{max-width:640px;margin:0 auto;}
+@keyframes monte{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.retour{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--encre-douce);
+  margin-bottom:18px;padding:6px 12px 6px 6px;border-radius:12px;transition:all .2s;}
+.retour:hover{color:var(--encre);background:rgba(255,255,255,.07);}
+
+.bloc{padding:22px;}
+.bloc__marque{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre-faible);font-weight:600;}
+.bloc__titre{margin:2px 0 14px;font-family:var(--display);font-size:26px;font-weight:800;letter-spacing:-.04em;}
+.bloc__meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+
+.champ{display:flex;flex-direction:column;gap:2px;padding:8px 14px;flex:1 1 160px;min-width:0;border-radius:18px;transition:background .2s;}
+.champ:hover{background:rgba(255,255,255,.05);}
+.champ__label{display:flex;align-items:center;gap:4px;font-size:10px;text-transform:uppercase;
+  letter-spacing:.13em;color:var(--encre-faible);font-weight:600;}
+.champ__saisie{width:100%;background:transparent;border:none;outline:none;font-size:14px;font-weight:500;
+  color:var(--encre);padding:1px 0;color-scheme:dark;}
+.champ__saisie option{background:#11151F;}
+.champ__saisie:focus-visible{outline:2px solid var(--indigo);outline-offset:4px;border-radius:4px;}
+
+.periode{display:flex;align-items:center;gap:6px;padding:6px;border-radius:18px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);}
+.periode__fleche{color:var(--encre-faible);flex:none;}
+.periode__note{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-family:var(--data);
+  font-size:11px;color:var(--encre-faible);}
+
+.etoile{display:inline-flex;align-items:center;gap:4px;font-family:var(--data);font-size:11px;color:var(--ambre);white-space:nowrap;}
+
+.recap__tete{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+.recap__vignette{width:118px;flex:none;}
+.carte__marque{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre-faible);font-weight:600;}
+.carte__modele{margin:1px 0 0;font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.03em;}
+
+.lignes{margin:0;display:flex;flex-direction:column;gap:9px;}
+.ligne{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13.5px;}
+.ligne dt{display:flex;align-items:center;gap:6px;color:var(--encre-douce);margin:0;}
+.ligne dd{margin:0;font-family:var(--data);font-size:12px;text-align:right;}
+.separateur{height:1px;background:rgba(255,255,255,.11);margin:16px 0;}
+.caution{display:flex;align-items:flex-start;gap:7px;margin:14px 0 0;font-size:12px;color:var(--encre-faible);line-height:1.5;}
+
+.mention{display:flex;align-items:flex-start;gap:7px;margin:0 0 12px;font-size:11.5px;color:var(--encre-faible);line-height:1.5;}
+.erreur{margin:10px 0 0;font-size:12px;color:var(--rouge);text-align:center;}
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:14px;
+  font-size:13.5px;font-weight:600;color:var(--encre);background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:all .24s cubic-bezier(.2,.8,.2,1);white-space:nowrap;}
+.bouton:hover:not(:disabled){background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.36);transform:translateY(-1px);}
+.bouton:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;}
+/* Règle absente de ce découpage (source : `.app button:disabled`,
+   SOURCE:2022, un sélecteur global porté par le conteneur `.app` qui
+   n'existe plus dans ce portage). Reprise ici à l'identique (`opacity:.45`)
+   pour que le bouton de confirmation se grise bien quand `telValide` est
+   faux — aucune règle source n'est modifiée, seule sa portée est réduite
+   au composant. */
+.bouton:disabled{opacity:.45;cursor:not-allowed;}
+.bouton--plein{color:#080B16;background:linear-gradient(140deg,#FFFFFF,#C9D1FF);border-color:transparent;
+  box-shadow:0 10px 28px rgba(140,155,255,.32);}
+.bouton--plein:hover:not(:disabled){background:linear-gradient(140deg,#fff,#E2E7FF);box-shadow:0 14px 34px rgba(140,155,255,.45);}
+.bouton--large{width:100%;padding:14px;font-size:15px;}

@@ -1,0 +1,31 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` :
+   `.bloc__sous` SOURCE:2325, `.moyens`/`.moyen`/`.moyen__*`/`.moyen--on`
+   SOURCE:2367-2373, `.tel`/`.tel__*` SOURCE:2374-2380, `.carteBleue`/
+   `.carteBleue__*` SOURCE:2381-2388, `.mention` SOURCE:2389-2390. */
+
+.bloc__sous{margin:0 0 14px;font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:-.02em;}
+
+.moyens{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px;}
+.moyen{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px 14px;border-radius:16px;
+  color:var(--encre-douce);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:all .24s;}
+.moyen:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);}
+.moyen--on{background:rgba(47,191,113,.15);border-color:rgba(47,191,113,.55);color:var(--encre);}
+.moyen__label{font-size:13.5px;font-weight:600;color:var(--encre);margin-top:5px;}
+.moyen__detail{font-size:11px;color:var(--encre-faible);}
+.tel{display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:16px;margin-bottom:10px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);}
+.tel__prefixe{font-family:var(--data);font-size:13px;color:var(--encre-faible);padding-right:10px;
+  border-right:1px solid rgba(255,255,255,.14);}
+.tel__saisie{flex:1;background:transparent;border:none;outline:none;font-family:var(--data);
+  font-size:14px;letter-spacing:.08em;min-width:0;}
+.tel__saisie::placeholder{color:var(--encre-faible);}
+.carteBleue{position:relative;border-radius:18px;padding:18px;margin-bottom:12px;overflow:hidden;
+  background:linear-gradient(140deg,rgba(108,123,255,.4),rgba(47,191,113,.18));
+  border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);}
+.carteBleue__puce{width:34px;height:25px;border-radius:6px;
+  background:linear-gradient(140deg,#FFE9B8,#C9A657);margin-bottom:22px;}
+.carteBleue__num{margin:0 0 14px;font-family:var(--data);font-size:15px;letter-spacing:.06em;}
+.carteBleue__pied{display:flex;justify-content:space-between;font-family:var(--data);font-size:10px;
+  letter-spacing:.16em;color:rgba(255,255,255,.7);}
+.mention{display:flex;align-items:flex-start;gap:7px;margin:0 0 12px;font-size:11.5px;color:var(--encre-faible);line-height:1.5;}
+.mention code{font-family:var(--data);font-size:11px;color:var(--encre-douce);}

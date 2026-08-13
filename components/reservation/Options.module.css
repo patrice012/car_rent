@@ -1,0 +1,22 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` :
+   `.bloc` SOURCE:2321, `.bloc__sous` SOURCE:2325, `.options`/`.option`/
+   `.option__*`/`.option--on` SOURCE:2335-2349. */
+
+.bloc{padding:22px;}
+.bloc__sous{margin:0 0 14px;font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:-.02em;}
+
+.options{display:flex;flex-direction:column;gap:8px;}
+.option{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;text-align:left;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:all .24s;}
+.option:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);}
+.option--on{background:rgba(108,123,255,.16);border-color:rgba(108,123,255,.5);}
+.option__ico{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;flex:none;
+  background:rgba(255,255,255,.08);color:var(--encre-douce);}
+.option--on .option__ico{background:rgba(108,123,255,.3);color:#fff;}
+.option__texte{display:flex;flex-direction:column;flex:1;min-width:0;}
+.option__label{font-size:13.5px;font-weight:600;}
+.option__detail{font-size:11.5px;color:var(--encre-faible);}
+.option__prix{font-family:var(--data);font-size:11.5px;color:var(--encre-douce);white-space:nowrap;}
+.option__coche{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;flex:none;
+  border:1.5px solid rgba(255,255,255,.24);color:#0A0D18;transition:all .24s;}
+.option--on .option__coche{background:#fff;border-color:#fff;}

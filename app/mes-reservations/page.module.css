@@ -1,0 +1,40 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` :
+   `.vue`/`.vue--etroite` SOURCE:2038-2039 (redéfinis en module, comme la
+   tâche 11), `.titre`/`.titre--petit` SOURCE:2071-2073, `.vide`/`.vide__*`
+   SOURCE:2426-2429, `.bouton`/`.bouton--plein` SOURCE:2213-2221,
+   `.reservation`/`.reservation__*` SOURCE:2416-2422, `.carte__modele`
+   SOURCE:2196. */
+
+.vue{animation:monte .5s cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column;gap:16px;}
+.vue--etroite{max-width:640px;margin:0 auto;}
+@keyframes monte{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.titre{font-family:var(--display);font-weight:800;font-size:clamp(29px,5vw,45px);
+  line-height:1.04;letter-spacing:-.045em;margin:0 0 22px;}
+.titre--petit{font-size:clamp(23px,4vw,31px);margin-bottom:6px;}
+
+.vide{padding:38px 26px;text-align:center;color:var(--encre-faible);display:flex;flex-direction:column;
+  align-items:center;gap:8px;}
+.vide__titre{margin:6px 0 0;font-family:var(--display);font-size:18px;font-weight:700;color:var(--encre);}
+.vide__texte{margin:0 0 8px;font-size:13.5px;max-width:340px;}
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:14px;
+  font-size:13.5px;font-weight:600;color:var(--encre);background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:all .24s cubic-bezier(.2,.8,.2,1);white-space:nowrap;text-decoration:none;}
+.bouton:hover:not(:disabled){background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.36);transform:translateY(-1px);}
+.bouton:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;}
+.bouton--plein{color:#080B16;background:linear-gradient(140deg,#FFFFFF,#C9D1FF);border-color:transparent;
+  box-shadow:0 10px 28px rgba(140,155,255,.32);}
+.bouton--plein:hover:not(:disabled){background:linear-gradient(140deg,#fff,#E2E7FF);box-shadow:0 14px 34px rgba(140,155,255,.45);}
+
+.reservation{display:flex;align-items:center;gap:14px;padding:14px 18px;}
+.reservation__scene{width:104px;flex:none;}
+.reservation__corps{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+.reservation__dates{margin:0;font-size:12px;color:var(--encre-faible);}
+.reservation__prix{margin:0;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;
+  font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;}
+.reservation__prix em{font-family:var(--corps);font-style:normal;font-size:9.5px;font-weight:500;
+  letter-spacing:.08em;color:var(--encre-faible);}
+
+.carte__modele{margin:1px 0 0;font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.03em;}

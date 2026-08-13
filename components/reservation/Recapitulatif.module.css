@@ -1,0 +1,11 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` :
+   `.lignes`/`.ligne`/`.ligne--fort` SOURCE:2357-2362, `.separateur`
+   SOURCE:2363. */
+
+.lignes{margin:0;display:flex;flex-direction:column;gap:9px;}
+.ligne{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13.5px;}
+.ligne dt{display:flex;align-items:center;gap:6px;color:var(--encre-douce);margin:0;}
+.ligne dd{margin:0;font-family:var(--data);font-size:12px;text-align:right;}
+.ligne--fort dt{color:var(--encre);font-family:var(--display);font-weight:700;font-size:16px;}
+.ligne--fort dd{font-family:var(--display);font-size:clamp(18px,4.4vw,23px);font-weight:800;letter-spacing:-.03em;}
+.separateur{height:1px;background:rgba(255,255,255,.11);margin:16px 0;}

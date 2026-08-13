@@ -1,0 +1,55 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` :
+   `.vue`/`.vue--etroite` SOURCE:2038-2039 (redéfinis en module, comme la
+   tâche 11), `.succes`/`.succes__*` SOURCE:2394-2400, `.billet`/`.billet__*`
+   SOURCE:2401-2413, `.paireBoutons` SOURCE:2224-2225, `.bouton`/
+   `.bouton--plein`/`.bouton--fin` SOURCE:2213-2222, `.mention`
+   SOURCE:2389-2390. `BlocJoindre` (SOURCE:1162-1166) appartient à la tâche
+   13 (composants `Joindre`/`BlocJoindre`, non encore extraits) : le bloc
+   « Un changement, un retard ? » est ici réduit à un lien direct utilisant
+   `lienWhatsApp`, seule interface listée par le brief de cette tâche — même
+   réduction de périmètre que la tâche 11 pour le bloc « Une question avant
+   de réserver ? ». */
+
+.vue{animation:monte .5s cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column;gap:16px;}
+.vue--etroite{max-width:640px;margin:0 auto;}
+@keyframes monte{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.succes{text-align:center;padding:12px 0 4px;}
+.succes__rond{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 16px;border-radius:22px;
+  background:linear-gradient(140deg,#4EDC94,#149655);color:#04150F;
+  box-shadow:0 14px 40px rgba(47,191,113,.42);animation:pop .55s cubic-bezier(.2,1.4,.4,1) both;}
+@keyframes pop{from{transform:scale(.5);opacity:0;}to{transform:none;opacity:1;}}
+.succes__titre{margin:0 0 8px;font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.04em;}
+.succes__texte{margin:0 auto;max-width:420px;font-size:14px;color:var(--encre-douce);}
+
+.billet{padding:26px 24px;text-align:center;}
+.billet__label{margin:0 0 14px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--encre-faible);font-weight:600;}
+.billet__cran{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--nuit);
+  top:calc(50% - 13px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);}
+.billet__cran--g{left:-13px;}
+.billet__cran--d{right:-13px;}
+.billet__perfo{height:1px;margin:24px 0;background:repeating-linear-gradient(90deg,
+  rgba(255,255,255,.3) 0 6px,transparent 6px 12px);}
+.billet__infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px;text-align:left;}
+.billet__infos span{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--encre-faible);font-weight:600;margin-bottom:3px;}
+.billet__infos strong{font-family:var(--data);font-size:12px;font-weight:500;}
+
+.paireBoutons{display:flex;gap:10px;flex-wrap:wrap;}
+.paireBoutons .bouton{flex:1;}
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:14px;
+  font-size:13.5px;font-weight:600;color:var(--encre);background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:all .24s cubic-bezier(.2,.8,.2,1);white-space:nowrap;text-decoration:none;}
+.bouton:hover:not(:disabled){background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.36);transform:translateY(-1px);}
+.bouton:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;}
+.bouton--plein{color:#080B16;background:linear-gradient(140deg,#FFFFFF,#C9D1FF);border-color:transparent;
+  box-shadow:0 10px 28px rgba(140,155,255,.32);}
+.bouton--plein:hover:not(:disabled){background:linear-gradient(140deg,#fff,#E2E7FF);box-shadow:0 14px 34px rgba(140,155,255,.45);}
+.bouton--fin{background:transparent;}
+
+.mention{display:flex;align-items:flex-start;justify-content:center;gap:7px;margin:0;font-size:12px;
+  color:var(--encre-faible);line-height:1.5;text-align:center;}
+.mention a{color:var(--encre-douce);text-decoration:underline;}
