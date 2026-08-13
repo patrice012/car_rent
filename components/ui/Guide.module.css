@@ -1,0 +1,37 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` : `.voile` et
+   `@keyframes fondu` SOURCE:2555-2558 (le seul consommateur de `fondu` est
+   `.voile`, dette signalée à la tâche 6 et récupérée ici), `.guide`,
+   `.guide__fermer`, `.guide__compteur`, `.guide__titre`, `.guide__texte`,
+   `.guide__points`, `.point`, `.point--actif`, `.guide__actions`
+   SOURCE:2559-2569. `.bouton`/`.bouton--plein`/`.bouton--fin` dupliqués de
+   SOURCE:2213-2222 (même précédent que les autres modules : CSS Modules ne
+   partage pas de classes globales entre fichiers). */
+
+.voile{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;
+  background:rgba(4,6,14,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  animation:fondu .3s ease both;}
+@keyframes fondu{from{opacity:0;}to{opacity:1;}}
+.guide{width:100%;max-width:430px;padding:28px;animation:monte .45s cubic-bezier(.2,.8,.2,1) both;}
+.guide__fermer{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:28px;height:28px;
+  border-radius:9px;color:var(--encre-douce);background:rgba(255,255,255,.08);}
+.guide__fermer:hover{background:rgba(255,255,255,.18);}
+.guide__compteur{margin:0 0 10px;font-family:var(--data);font-size:11px;letter-spacing:.16em;color:var(--vert);}
+.guide__titre{margin:0 0 10px;font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.04em;}
+.guide__texte{margin:0 0 20px;font-size:14px;color:var(--encre-douce);line-height:1.6;}
+.guide__points{display:flex;gap:6px;margin-bottom:20px;}
+.point{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);transition:all .3s;}
+.point--actif{background:#fff;width:36px;}
+.guide__actions{display:flex;gap:8px;justify-content:flex-end;}
+
+@keyframes monte{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:14px;
+  font-size:13.5px;font-weight:600;color:var(--encre);background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:all .24s cubic-bezier(.2,.8,.2,1);white-space:nowrap;text-decoration:none;}
+.bouton:hover:not(:disabled){background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.36);transform:translateY(-1px);}
+.bouton:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;}
+.bouton--plein{color:#080B16;background:linear-gradient(140deg,#FFFFFF,#C9D1FF);border-color:transparent;
+  box-shadow:0 10px 28px rgba(140,155,255,.32);}
+.bouton--plein:hover:not(:disabled){background:linear-gradient(140deg,#fff,#E2E7FF);box-shadow:0 14px 34px rgba(140,155,255,.45);}
+.bouton--fin{background:transparent;}

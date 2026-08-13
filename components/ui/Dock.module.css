@@ -1,0 +1,15 @@
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx`
+   SOURCE:2541-2552 : `.dock`, `.dock__onglet`, `.dock__onglet:hover`,
+   `.dock__onglet--actif`, `.dock__pastille`, requête média 620px. */
+
+.dock{position:fixed;z-index:20;left:50%;bottom:20px;transform:translateX(-50%);
+  display:flex;gap:4px;padding:6px;border-radius:22px;max-width:calc(100vw - 24px);}
+.dock__onglet{position:relative;display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:17px;
+  font-size:13px;font-weight:500;color:var(--encre-douce);transition:all .26s cubic-bezier(.2,.8,.2,1);}
+.dock__onglet:hover{color:var(--encre);background:rgba(255,255,255,.08);}
+.dock__onglet--actif{color:#0A0D18;background:linear-gradient(140deg,#fff,#D5DBFF);font-weight:600;
+  box-shadow:0 6px 20px rgba(255,255,255,.2);}
+.dock__pastille{position:absolute;top:4px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;
+  display:grid;place-items:center;font-family:var(--data);font-size:9px;font-style:normal;font-weight:700;
+  background:var(--vert);color:#04150F;}
+@media(max-width:620px){.dock__onglet span{display:none;}.dock__onglet{padding:12px 14px;}}

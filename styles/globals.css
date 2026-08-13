@@ -40,6 +40,18 @@
 .vue--etroite{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px;}
 @keyframes monte{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
 
+/* ---- Nous joindre (partiel) ---- */
+/* `.app a` et `.pastille--whatsapp` seuls : extraits verbatim de
+   SOURCE:2233-2236 pour l'en-tête (tâche 14, `app/layout.tsx`). Le reste de
+   ce bloc source (`.soustitre`, `.bouton*`, `.joindre*`, `.numero*`,
+   `.agences*`, `.bloc--conseil`) vit dans `components/ui/contact.module.css`
+   (tâche 13). Les liens d'appel sont habillés en boutons : sans cela le
+   navigateur les souligne en bleu au milieu du verre. */
+.app a{color:inherit;text-decoration:none;}
+.tete__actions{display:flex;align-items:center;gap:8px;}
+.pastille--whatsapp{color:#3DDC84;}
+.pastille--whatsapp:hover{color:#6BF0A8;}
+
 @media(prefers-reduced-motion:reduce){
   .app *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
 }
