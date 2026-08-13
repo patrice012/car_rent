@@ -3,7 +3,7 @@
 import next from "eslint-config-next";
 
 const configuration = [
-  { ignores: [".next/**", "node_modules/**", "velum-togo-location-vehicules_1.jsx"] },
+  { ignores: [".next/**", "node_modules/**"] },
   ...next,
 ];
 

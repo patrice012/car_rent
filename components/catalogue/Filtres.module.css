@@ -1,4 +1,5 @@
-/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` (SOURCE:2097-2103). */
+/* Extrait verbatim de `velum-togo-location-vehicules_1.jsx` (SOURCE:2091-2103). */
+.filtres{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;}
 .puces{display:flex;gap:7px;flex-wrap:wrap;}
 .puce{display:flex;align-items:center;gap:5px;padding:9px 15px;border-radius:14px;font-size:13px;font-weight:500;
   color:var(--encre-douce);border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);

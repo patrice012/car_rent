@@ -2,8 +2,13 @@
 // SOURCE:896-937). Le clic « Choisir » ouvrait un écran interne
 // (`setEcran("vehicule")`) ; il pointe désormais vers la route dédiée de la
 // tâche 11, seule adaptation requise par le passage au routage Next.js.
-import { ArrowRight, Briefcase, Fuel, Gauge, Images, Star, Users } from "lucide-react";
+// Cœur : le bouton « mettre en favori » est porté comme élément visuel sans
+// persistance (même motif que la source qui utilise `useState` local).
+"use client";
+
+import { ArrowRight, Briefcase, Fuel, Gauge, Heart, Images, Star, Users } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 
 import Verre from "@/components/ui/Verre";
 import Plaque from "@/components/vehicule/Plaque";
@@ -17,6 +22,8 @@ import styles from "./CarteVehicule.module.css";
 export type ProprietesCarteVehicule = { v: Vehicule };
 
 export default function CarteVehicule({ v }: ProprietesCarteVehicule) {
+  const [estFavori, setEstFavori] = useState(false);
+
   return (
     <Verre className={styles.carte}>
       <div className={styles.carte__scene}>
@@ -26,6 +33,13 @@ export default function CarteVehicule({ v }: ProprietesCarteVehicule) {
             <Images size={11} /> {photosDe(v).length}
           </span>
         )}
+        <button
+          className={`${styles.coeur} ${estFavori ? styles["coeur--on"] : ""}`}
+          onClick={() => setEstFavori(!estFavori)}
+          aria-label="Mettre en favori"
+        >
+          <Heart size={15} fill={estFavori ? "currentColor" : "none"} />
+        </button>
       </div>
 
       <div className={styles.carte__corps}>

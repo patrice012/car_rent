@@ -14,9 +14,9 @@
 import { chargerFlotte, ErreurFlotte } from "@/lib/flotte";
 import { serveurSupabase } from "@/lib/supabase/serveur";
 import CarteVehicule from "@/components/catalogue/CarteVehicule";
-import Filtres from "@/components/catalogue/Filtres";
-import Recherche from "@/components/catalogue/Recherche";
+import BlocFiltres from "@/components/catalogue/BlocFiltres";
 import PanneCatalogue from "@/components/catalogue/PanneCatalogue";
+import styles from "@/components/catalogue/CarteVehicule.module.css";
 import type { Vehicule } from "@/lib/types";
 
 export default async function Explorer(
@@ -41,9 +41,10 @@ export default async function Explorer(
 
   return (
     <>
-      <Recherche valeur={q} />
-      <Filtres categorie={cat} />
-      {liste.map((v) => <CarteVehicule key={v.id} v={v} />)}
+      <BlocFiltres categorie={cat} valeur={q} />
+      <div className={styles.grille}>
+        {liste.map((v) => <CarteVehicule key={v.id} v={v} />)}
+      </div>
     </>
   );
 }
