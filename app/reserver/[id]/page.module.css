@@ -69,7 +69,7 @@
    faux — aucune règle source n'est modifiée, seule sa portée est réduite
    au composant. */
 .bouton:disabled{opacity:.45;cursor:not-allowed;}
-.bouton--plein{color:#080B16;background:linear-gradient(140deg,#FFFFFF,#C9D1FF);border-color:transparent;
+.bouton.bouton--plein{color:#080B16;background:linear-gradient(140deg,#FFFFFF,#C9D1FF);border-color:transparent;
   box-shadow:0 10px 28px rgba(140,155,255,.32);}
 .bouton--plein:hover:not(:disabled){background:linear-gradient(140deg,#fff,#E2E7FF);box-shadow:0 14px 34px rgba(140,155,255,.45);}
 .bouton--large{width:100%;padding:14px;font-size:15px;}

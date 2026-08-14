@@ -7,7 +7,13 @@
 .dock__onglet{position:relative;display:flex;align-items:center;gap:7px;padding:11px 15px;border-radius:17px;
   font-size:13px;font-weight:500;color:var(--encre-douce);transition:all .26s cubic-bezier(.2,.8,.2,1);}
 .dock__onglet:hover{color:var(--encre);background:rgba(255,255,255,.08);}
-.dock__onglet--actif{color:#0A0D18;background:linear-gradient(140deg,#fff,#D5DBFF);font-weight:600;
+/* Deux classes plutôt qu'une seule : `.dock__onglet` étant rendu en `<a>`
+   (Next `<Link>`) depuis le portage en routes, la règle globale `.app a`
+   (`styles/globals.css`, `color:inherit`) a une spécificité plus élevée
+   qu'un simple `.dock__onglet--actif` et écrasait sa couleur de texte,
+   la rendant illisible sur son fond clair. Trouvé lors de la revue finale
+   de branche. */
+.dock__onglet.dock__onglet--actif{color:#0A0D18;background:linear-gradient(140deg,#fff,#D5DBFF);font-weight:600;
   box-shadow:0 6px 20px rgba(255,255,255,.2);}
 .dock__pastille{position:absolute;top:4px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;
   display:grid;place-items:center;font-family:var(--data);font-size:9px;font-style:normal;font-weight:700;

@@ -35,8 +35,13 @@
   .joindre .bouton{flex:none;width:100%;}
 }
 
-/* Le vert de WhatsApp : c'est lui qu'on reconnaît avant de lire le mot. */
-.bouton--whatsapp{color:#04240F;background:linear-gradient(140deg,#3DDC84,#1BA75A);
+/* Le vert de WhatsApp : c'est lui qu'on reconnaît avant de lire le mot.
+   Deux classes (`.bouton.bouton--whatsapp`) : ce bouton est un `<a>`
+   (Joindre.tsx), donc la règle globale `.app a{color:inherit}` (spécificité
+   plus élevée qu'une seule classe) écrasait sinon ce vert foncé par la
+   couleur de texte claire héritée — texte illisible sur fond clair, trouvé
+   lors de la revue finale de branche. */
+.bouton.bouton--whatsapp{color:#04240F;background:linear-gradient(140deg,#3DDC84,#1BA75A);
   border-color:transparent;box-shadow:0 10px 26px rgba(37,211,102,.26);}
 .bouton--whatsapp:hover:not(:disabled){background:linear-gradient(140deg,#5CE79B,#22BE68);
   border-color:transparent;box-shadow:0 14px 32px rgba(37,211,102,.4);}
