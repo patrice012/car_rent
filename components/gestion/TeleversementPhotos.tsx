@@ -10,6 +10,7 @@ import { useRef, useState } from "react";
 import { AlertTriangle, ChevronLeft, ChevronRight, ImageOff, ImagePlus, Plus, RefreshCw, Trash2 } from "lucide-react";
 
 import { COTE_MAX, EXT_IMAGES, POIDS_MAX, pourquoiRefusee, preparerImage } from "@/lib/images";
+import { messageErreur } from "@/lib/flotte";
 import { navigateurSupabase } from "@/lib/supabase/client";
 
 import Champ from "./Champ";
@@ -27,7 +28,12 @@ function refus(error: { message?: string } | null): string {
   if (/row-level security|policy|permission|not authorized/i.test(m)) {
     return "Le serveur a refusé cette modification : votre compte n'est pas celui de l'administrateur.";
   }
-  return m || "La modification a échoué.";
+  if (!m) return "La modification a échoué.";
+  // `messageErreur` (lib/flotte.ts) traduit les pannes réseau connues et
+  // retombe sinon sur le message brut du SDK : on ne veut jamais l'afficher
+  // tel quel ici, donc on détecte cette retombée pour la remplacer.
+  const traduit = messageErreur(m);
+  return traduit === m ? "La modification a échoué. Réessayez dans un instant." : traduit;
 }
 
 export default function TeleversementPhotos({ photos, onChange }: ProprietesTeleversementPhotos) {

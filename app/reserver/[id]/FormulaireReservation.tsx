@@ -53,11 +53,16 @@ export default function FormulaireReservation({ vehicule }: ProprietesFormulaire
   const mobile = moyen === "tmoney" || moyen === "flooz";
   const telValide = !mobile || tel.replace(/\D/g, "").length >= 8;
 
+  // Le bouton de confirmation n'est pas un `submit` (SOURCE:770), donc
+  // l'attribut `min` du champ « Retour » ne suffit pas à empêcher une date
+  // antérieure au départ si celui-ci change après coup : contrôle explicite.
+  const datesValides = retour >= depart;
+
   // Reproduit `confirmer` de SOURCE:760-770 : construit la réservation,
   // la stocke (`ajouterReservation`, `lib/reservations.ts`), puis navigue
   // vers la confirmation au lieu de changer d'écran interne.
   const confirmer = () => {
-    if (!telValide) return;
+    if (!telValide || !datesValides) return;
     const r = {
       ref: refReservation(),
       vehicule,
@@ -144,13 +149,14 @@ export default function FormulaireReservation({ vehicule }: ProprietesFormulaire
           type="button"
           className={`${styles.bouton} ${styles["bouton--plein"]} ${styles["bouton--large"]}`}
           onClick={confirmer}
-          disabled={!telValide}
+          disabled={!telValide || !datesValides}
         >
           {moyen === "especes"
             ? <>Confirmer la réservation <ArrowRight size={16} /></>
             : <><CreditCard size={16} /> Payer {fcfa(calcul.total)}</>}
         </button>
-        {!telValide && <p className={styles.erreur}>Entrez un numéro à 8 chiffres pour valider le paiement mobile.</p>}
+        {!datesValides && <p className={styles.erreur}>La date de retour doit être postérieure ou égale à la date de départ.</p>}
+        {datesValides && !telValide && <p className={styles.erreur}>Entrez un numéro à 8 chiffres pour valider le paiement mobile.</p>}
       </Verre>
     </>
   );
